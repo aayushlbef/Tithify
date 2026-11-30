@@ -13,13 +13,13 @@
 
 export const ADS_CONFIG = {
   // Google AdSense Publisher ID (e.g., 'ca-pub-1234567890123456')
-  clientId: process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID || "",
+  clientId: process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID || "ca-pub-9129847800412417",
 
   // Specific ad slot IDs from your Google AdSense dashboard
   slots: {
-    faqLeft: process.env.NEXT_PUBLIC_ADS_FAQ_LEFT || "",
-    faqRight: process.env.NEXT_PUBLIC_ADS_FAQ_RIGHT || "",
-    faqMobile: process.env.NEXT_PUBLIC_ADS_FAQ_MOBILE || "",
+    faqLeft: process.env.NEXT_PUBLIC_ADS_FAQ_LEFT || "4455247065",
+    faqRight: process.env.NEXT_PUBLIC_ADS_FAQ_RIGHT || "5584882944",
+    faqMobile: process.env.NEXT_PUBLIC_ADS_FAQ_MOBILE || "8035399425",
   },
 
   // Whether to show placeholder boxes when no clientId is provided

@@ -15,14 +15,14 @@ export default function AdSlot({
   const isAdConfigured = Boolean(ADS_CONFIG.clientId && slotId);
 
   useEffect(() => {
-    if (isAdConfigured) {
-      try {
-        if (typeof window !== "undefined") {
-          (window.adsbygoogle = window.adsbygoogle || []).push({});
-        }
-      } catch (err) {
-        console.error("AdSense push error:", err);
-      }
+    if (!isAdConfigured || typeof window === "undefined") return;
+    const el = adRef.current;
+    if (!el || el.offsetWidth === 0 || el.dataset.adsbygoogleStatus) return;
+
+    try {
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+    } catch (err) {
+      console.error("AdSense push error:", err);
     }
   }, [isAdConfigured]);
 
