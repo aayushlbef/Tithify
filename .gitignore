@@ -5,3 +5,6 @@ graphify-out/
 *.log
 scratch/
 docs/
+
+tithify-site/node_modules/
+tithify-site/.next/

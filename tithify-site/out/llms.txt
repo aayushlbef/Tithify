@@ -16,7 +16,7 @@ Tithify is an ultra-lightweight desktop calendar and date utility for Windows 11
 - [Architecture & Rendering](https://tithify.guptaaayush.com.np/#features): Pure C++ with Win32 API and GDI+ rendering (no Electron, no Node.js, no WebView runtime).
 - [Resource Footprint](https://tithify.guptaaayush.com.np/#efficiency): Ultra-efficient resource consumption with <5MB RAM footprint and ~0.01% CPU at idle.
 - [Offline Engine](https://tithify.guptaaayush.com.np/#features): 100% offline Bikram Sambat conversion covering years 1975 to 2100 BS.
-- [License](https://opensource.org/licenses/MIT): Open source licensed under the permissive MIT License.
+- [License](https://www.apache.org/licenses/LICENSE-2.0): Open source licensed under the Apache-2.0 License.
 
 ## Features & Capabilities
 - [Taskbar Date Widget](https://tithify.guptaaayush.com.np/#preview): Live Bikram Sambat date floating above the Windows taskbar with customizable layout and position locking.

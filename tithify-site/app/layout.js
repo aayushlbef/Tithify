@@ -2,6 +2,7 @@ import "./globals.css";
 import Script from "next/script";
 import { Sora, Inter, Noto_Sans_Devanagari } from "next/font/google";
 import { FAQS } from "@/lib/faqs";
+import { ADS_CONFIG } from "@/lib/adsConfig";
 
 const sora = Sora({
   subsets: ["latin"],
@@ -307,6 +308,14 @@ export default function RootLayout({ children }) {
             gtag('config', 'G-DVXR7Z30HF');
           `}
         </Script>
+        {ADS_CONFIG.clientId && (
+          <Script
+            id="google-adsense"
+            strategy="lazyOnload"
+            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADS_CONFIG.clientId}`}
+            crossOrigin="anonymous"
+          />
+        )}
       </body>
     </html>
   );
