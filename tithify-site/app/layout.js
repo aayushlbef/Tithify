@@ -311,7 +311,7 @@ export default function RootLayout({ children }) {
         {ADS_CONFIG.clientId && (
           <Script
             id="google-adsense"
-            strategy="lazyOnload"
+            strategy="afterInteractive"
             src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADS_CONFIG.clientId}`}
             crossOrigin="anonymous"
           />

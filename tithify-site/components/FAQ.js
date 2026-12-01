@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown, HelpCircle } from "lucide-react";
 
@@ -10,6 +10,15 @@ import { ADS_CONFIG } from "@/lib/adsConfig";
 
 export default function FAQ() {
   const [openIndex, setOpenIndex] = useState(0);
+  const [isDesktop, setIsDesktop] = useState(null);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const update = () => setIsDesktop(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
   return (
     <section id="faq" className="relative bg-white pt-16 pb-20 md:pt-20 md:pb-28 overflow-hidden">
@@ -37,12 +46,14 @@ export default function FAQ() {
         <div className="flex flex-col lg:flex-row items-start justify-center gap-6 xl:gap-8">
           {/* Left Skyscraper Ad (Desktop) */}
           <aside className="hidden lg:block w-[160px] xl:w-[180px] 2xl:w-[200px] shrink-0 sticky top-28 self-start">
-            <AdSlot
-              slotId={ADS_CONFIG.slots.faqLeft}
-              format="vertical"
-              positionName="Left Skyscraper"
-              className="w-full min-h-[600px]"
-            />
+            {isDesktop === true && (
+              <AdSlot
+                slotId={ADS_CONFIG.slots.faqLeft}
+                format="auto"
+                positionName="Left Skyscraper"
+                className="w-full min-h-[600px]"
+              />
+            )}
           </aside>
 
           {/* Central FAQ Accordion */}
@@ -86,24 +97,28 @@ export default function FAQ() {
             })}
 
             {/* Mobile / Tablet Responsive Banner Ad (visible only below lg breakpoint) */}
-            <div className="block lg:hidden pt-4">
-              <AdSlot
-                slotId={ADS_CONFIG.slots.faqMobile}
-                format="horizontal"
-                positionName="In-Feed Banner"
-                className="w-full min-h-[100px]"
-              />
-            </div>
+            {isDesktop === false && (
+              <div className="pt-4">
+                <AdSlot
+                  slotId={ADS_CONFIG.slots.faqMobile}
+                  format="auto"
+                  positionName="In-Feed Banner"
+                  className="w-full min-h-[100px]"
+                />
+              </div>
+            )}
           </div>
 
           {/* Right Skyscraper Ad (Desktop) */}
           <aside className="hidden lg:block w-[160px] xl:w-[180px] 2xl:w-[200px] shrink-0 sticky top-28 self-start">
-            <AdSlot
-              slotId={ADS_CONFIG.slots.faqRight}
-              format="vertical"
-              positionName="Right Skyscraper"
-              className="w-full min-h-[600px]"
-            />
+            {isDesktop === true && (
+              <AdSlot
+                slotId={ADS_CONFIG.slots.faqRight}
+                format="auto"
+                positionName="Right Skyscraper"
+                className="w-full min-h-[600px]"
+              />
+            )}
           </aside>
         </div>
       </div>

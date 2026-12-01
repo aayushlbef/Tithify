@@ -36,7 +36,7 @@ export default function AdSlot({
         <ins
           ref={adRef}
           className="adsbygoogle"
-          style={{ display: "block" }}
+          style={{ display: "block", width: "100%" }}
           data-ad-client={ADS_CONFIG.clientId}
           data-ad-slot={slotId}
           data-ad-format={format}
